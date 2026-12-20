@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- 不讓搜尋引擎收錄、不顯示快取與預覽 -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet" />
+  <title>函館 6 天 5 夜聖誕之旅｜2026/12/24 – 12/29</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Leaflet.js CSS & JS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- Google Fonts: Noto Sans TC & Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#070E1A',
+              900: '#0B1628',
+              800: '#132440',
+              700: '#1E355B',
+            },
+            gold: {
+              400: '#F2C96B',
+              500: '#D4A843',
+              600: '#B88928',
+            },
+            snow: '#F6F8FB',
+          },
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #F6F8FB;
+      color: #0B1628;
+      overflow-x: hidden;
+    }
+    /* Subtle snow pattern overlay for header */
+    .hero-bg {
+      background: radial-gradient(circle at 80% 20%, rgba(212, 168, 67, 0.18), transparent 45%),
+                  radial-gradient(circle at 20% 80%, rgba(56, 189, 248, 0.12), transparent 40%),
+                  linear-gradient(135deg, #070E1A 0%, #0B1628 55%, #132440 100%);
+    }
+    /* Hide scrollbar for horizontal nav on mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* Custom Leaflet popup styling */
+    .leaflet-popup-content-wrapper {
+      border-radius: 14px;
+      padding: 4px;
+      box-shadow: 0 10px 25px rgba(11, 22, 40, 0.2);
+    }
+    .leaflet-popup-content {
+      margin: 10px 12px;
+      font-family: "Inter", "Noto Sans TC", sans-serif;
+    }
+    .custom-marker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      border: 2.5px solid #ffffff;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 11px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease;
+    }
+    .custom-marker:hover {
+      transform: scale(1.18);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Top Hero Header -->
+  <header class="hero-bg text-white shadow-xl">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/20 border border-gold-400/40 text-gold-400 text-xs font-semibold tracking-wider uppercase mb-3">
+            <span>❄️ 2026 冬季聖誕限定</span>
+            <span>•</span>
+            <span>4 人同行（兩對夫妻）</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white">
+            函館 6 天 5 夜聖誕之旅
+          </h1>
+          <p class="mt-2 text-slate-300 text-sm sm:text-base font-medium">
+            2026/12/24（四）– 12/29（二）｜海港聖誕煙火・元町雪景・五稜星之夢・道南溫泉
+          </p>
+        </div>
+
+        <!-- Flight & Hotel Quick Badges -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-xl p-3">
+            <div class="text-gold-400 font-semibold mb-1">✈️ 星宇航空來回</div>
+            <div class="text-white font-medium">去程：JX860 (12/24 午去)</div>
+            <div class="text-slate-200 font-medium">回程：JX861 (12/29 傍晚回)</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-xl p-3">
+            <div class="text-gold-400 font-semibold mb-1">🏨 住宿安排（已確認）</div>
+            <div class="text-white font-medium truncate">前 2 晚：CENTURY MARINA</div>
+            <div class="text-slate-200 font-medium truncate">後 3 晚：La'gent Stay 函館站前</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky-friendly Navigation Tabs -->
+      <nav class="mt-6 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="手冊導覽">
+        <button data-tab="overview" class="tab-btn active shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-gold-500 text-navy-950 shadow-md">
+          🏠 總覽
+        </button>
+        <button data-tab="transport" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-white/10 text-white hover:bg-white/20">
+          🚋 交通策略
+        </button>
+        <button data-tab="itinerary" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-white/10 text-white hover:bg-white/20">
+          📅 每日行程
+        </button>
+        <button data-tab="map" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-white/10 text-white hover:bg-white/20">
+          🗺️ 互動地圖
+        </button>
+        <button data-tab="checklist" class="tab-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-white/10 text-white hover:bg-white/20">
+          ✅ 行前注意事項
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== TAB 1: 總覽 ==================== -->
+    <section id="tab-overview" class="tab-panel space-y-6">
+      <!-- Highlights Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
+          <div class="text-gold-600 text-xs font-bold uppercase tracking-wider mb-1">行程節奏</div>
+          <div class="text-xl font-black text-navy-900">市區深度 + 近郊</div>
+          <p class="mt-2 text-xs text-slate-600 leading-relaxed">已排除目前缺乏積雪的七飯滑雪場，改以聖誕煙火、五稜星之夢、大沼公園與湯之川猴子泡湯為核心。</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
+          <div class="text-gold-600 text-xs font-bold uppercase tracking-wider mb-1">聖誕限定活動</div>
+          <div class="text-xl font-black text-navy-900">12/24 – 12/25</div>
+          <p class="mt-2 text-xs text-slate-600 leading-relaxed">18:00 施放煙火秀與點燈；18:30 / 19:30 / 20:30 為限定版紅色聖誕樹點燈（各 15 分鐘）。</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
+          <div class="text-gold-600 text-xs font-bold uppercase tracking-wider mb-1">換飯店動線</div>
+          <div class="text-xl font-black text-navy-900">步行僅 13 分鐘</div>
+          <p class="mt-2 text-xs text-slate-600 leading-relaxed">12/26 從灣區 CENTURY MARINA 移至函館站旁 La'gent Stay，4 人搭計程車約 5 分鐘即達。</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
+          <div class="text-gold-600 text-xs font-bold uppercase tracking-wider mb-1">交通總結論</div>
+          <div class="text-xl font-black text-navy-900">免買 JR Pass</div>
+          <p class="mt-2 text-xs text-slate-600 leading-relaxed">市區以市電 + 4 人分攤計程車最划算省力；前往大沼公園搭 JR 單買車票即可，免花冤枉錢。</p>
+        </div>
+      </div>
+
+      <!-- 6-Day At a Glance Table -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+        <div class="bg-navy-900 text-white px-5 py-4 flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-bold">📋 6 天 5 夜行程一覽表</h2>
+          <button onclick="switchTab('itinerary')" class="text-xs font-semibold text-gold-400 hover:text-gold-300 transition">查看詳細行程 →</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+              <tr>
+                <th class="py-3 px-4 font-bold">天數 / 日期</th>
+                <th class="py-3 px-4 font-bold">主題重點</th>
+                <th class="py-3 px-4 font-bold">主要景點</th>
+                <th class="py-3 px-4 font-bold">住宿飯店</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr class="hover:bg-slate-50/80">
+                <td class="py-3 px-4 font-bold text-navy-900 whitespace-nowrap">Day 1<br><span class="text-xs font-medium text-slate-500">12/24（四）</span></td>
+                <td class="py-3 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 text-xs font-bold">平安夜煙火</span></td>
+                <td class="py-3 px-4">JX860 抵達、金森紅磚倉庫（18:00 煙火）、幸運小丑漢堡、紅色聖誕樹</td>
+                <td class="py-3 px-4 text-xs font-medium">CENTURY MARINA HAKODATE</td>
+              </tr>
+              <tr class="hover:bg-slate-50/80">
+                <td class="py-3 px-4 font-bold text-navy-900 whitespace-nowrap">Day 2<br><span class="text-xs font-medium text-slate-500">12/25（五）</span></td>
+                <td class="py-3 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">聖誕百萬夜景</span></td>
+                <td class="py-3 px-4">函館朝市、元町散策（八幡坂、舊函館區公會堂）、函館山纜車</td>
+                <td class="py-3 px-4 text-xs font-medium">CENTURY MARINA HAKODATE</td>
+              </tr>
+              <tr class="hover:bg-slate-50/80">
+                <td class="py-3 px-4 font-bold text-navy-900 whitespace-nowrap">Day 3<br><span class="text-xs font-medium text-slate-500">12/26（六）</span></td>
+                <td class="py-3 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 text-xs font-bold">五稜星之夢</span></td>
+                <td class="py-3 px-4">五稜郭塔、味彩拉麵 / 六花亭五稜郭店、五稜星之夢點燈、大門橫丁</td>
+                <td class="py-3 px-4 text-xs font-medium">La'gent Stay 函館站前</td>
+              </tr>
+              <tr class="hover:bg-slate-50/80">
+                <td class="py-3 px-4 font-bold text-navy-900 whitespace-nowrap">Day 4<br><span class="text-xs font-medium text-slate-500">12/27（日）</span></td>
+                <td class="py-3 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">大沼與溫泉</span></td>
+                <td class="py-3 px-4">大沼國定公園（沼の家糰子）、湯之川熱帶植物園、湯倉神社、阿佐利本店</td>
+                <td class="py-3 px-4 text-xs font-medium">La'gent Stay 函館站前</td>
+              </tr>
+              <tr class="hover:bg-slate-50/80">
+                <td class="py-3 px-4 font-bold text-navy-900 whitespace-nowrap">Day 5<br><span class="text-xs font-medium text-slate-500">12/28（一）</span></td>
+                <td class="py-3 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 text-xs font-bold">近郊二選一</span></td>
+                <td class="py-3 px-4">A：ISARIBI 鐵道木古內（鹽可頌）<br>B：特拉皮斯汀女子修道院、自由市場、咖啡館</td>
+                <td class="py-3 px-4 text-xs font-medium">La'gent Stay 函館站前</td>
+              </tr>
+              <tr class="hover:bg-slate-50/80">
+                <td class="py-3 px-4 font-bold text-navy-900 whitespace-nowrap">Day 6<br><span class="text-xs font-medium text-slate-500">12/29（二）</span></td>
+                <td class="py-3 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-xs font-bold">採買返程日</span></td>
+                <td class="py-3 px-4">函館朝市與站前最後採買（Snaffle's、六花亭）、15:30 赴機場搭 JX861</td>
+                <td class="py-3 px-4 text-xs font-medium">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Christmas Event Time Box -->
+      <div class="bg-gradient-to-r from-navy-900 to-navy-800 rounded-2xl p-5 sm:p-6 text-white shadow-md">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-lg font-bold text-gold-400">🎄 2026 函館夢幻聖誕節（12/1 – 12/25）固定時程</h3>
+            <p class="text-sm text-slate-300 mt-1">前兩晚住 CENTURY MARINA 步行即可抵達金森紅磚倉庫海邊會場！</p>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=金森紅磚倉庫+函館" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm transition">
+            📍 開啟會場地圖
+          </a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4 text-sm">
+          <div class="bg-white/10 rounded-xl p-3 border border-white/10">
+            <div class="text-xs text-slate-300">① 一般點燈時間</div>
+            <div class="font-bold mt-0.5">16:30–17:45 / 18:00–22:00</div>
+          </div>
+          <div class="bg-white/10 rounded-xl p-3 border border-white/10">
+            <div class="text-xs text-slate-300">② 煙火秀施放</div>
+            <div class="font-bold text-gold-400 mt-0.5">每日 18:00 準時施放</div>
+          </div>
+          <div class="bg-white/10 rounded-xl p-3 border border-white/10">
+            <div class="text-xs text-slate-300">③ 限定版紅色聖誕樹</div>
+            <div class="font-bold mt-0.5">18:30、19:30、20:30 (各 15 分)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 交通策略 ==================== -->
+    <section id="tab-transport" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-xl font-black text-navy-900">4 人同行最佳交通結論</h2>
+            <p class="text-sm text-slate-600 mt-1">針對兩對夫妻（4 人）與冬季雪地考量，這是最省錢、安全又輕鬆的組合：</p>
+          </div>
+          <span class="px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">推薦：大眾運輸 + 偶爾計程車</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+          <!-- Option 1: Public Transport + Taxi -->
+          <div class="rounded-2xl border-2 border-gold-500 bg-amber-50/40 p-5">
+            <div class="flex items-center gap-2 text-navy-900 font-black text-lg mb-2">
+              <span>🚋 方案一：大眾運輸 + 4 人分攤計程車</span>
+              <span class="text-xs bg-gold-500 text-navy-950 px-2 py-0.5 rounded-full">最推薦</span>
+            </div>
+            <ul class="space-y-2 text-sm text-slate-700 mt-3">
+              <li>✅ <strong>無雪地駕駛壓力：</strong>12 月底函館與大沼路面易結冰（黑冰），免擔風險與停車費。</li>
+              <li>✅ <strong>4 人叫計程車極划算：</strong>市區短程（如機場→飯店、換飯店、晚間回飯店）車資 ¥1,000–¥3,000，除以 4 人甚至比搭公車/市電更便宜省力！</li>
+              <li>✅ <strong>可隨時小酌：</strong>平安夜、居酒屋、大門橫丁都能放心喝酒。</li>
+              <li>⚠️ <strong>唯一注意：</strong>前往大沼公園搭 JR 時，<strong>大沼公園站無法刷 IC 卡</strong>（Suica/ICOCA），必須在函館站先買紙本票。</li>
+            </ul>
+          </div>
+
+          <!-- Option 2: Rental Car -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-5">
+            <div class="flex items-center gap-2 text-navy-900 font-black text-lg mb-2">
+              <span>🚗 方案二：租車自駕（4 人 + 大行李）</span>
+            </div>
+            <ul class="space-y-2 text-sm text-slate-700 mt-3">
+              <li>✅ <strong>優點：</strong>Day 4 / Day 5 跑近郊（大沼、特拉皮斯汀、木古內）時間最彈性，且 4 人可放車內暖氣吹免等車。</li>
+              <li>⚠️ <strong>缺點 1（空間）：</strong>4 位大人 + 4 個大行李箱至少需租 <strong>7–8 人座休旅車（如 Alphard / Noah 等級）</strong>，租金與油資較高。</li>
+              <li>⚠️ <strong>缺點 2（市區不便）：</strong>函館朝市、金森倉庫、五稜郭等市區景點停車位有限且收費，市區用不到車。</li>
+              <li>💡 <strong>折衷建議：</strong>若很想體驗自駕，僅需在 <strong>Day 4 或 Day 5「單日租車」</strong>即可，前 3 天與 Day 6 完全不用租。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ticket & Pass Analysis -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
+        <h3 class="text-lg font-black text-navy-900 mb-4">🎫 2026 年票價與周遊券（JR Pass）試算分析</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+              <tr>
+                <th class="py-3 px-4 font-bold">項目 / 票券</th>
+                <th class="py-3 px-4 font-bold">參考價格（日圓）</th>
+                <th class="py-3 px-4 font-bold">是否建議購買？</th>
+                <th class="py-3 px-4 font-bold">原因與提醒</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr>
+                <td class="py-3 px-4 font-bold text-navy-900">北海道鐵路周遊券<br><span class="text-xs font-normal text-slate-500">(JR Pass 5 日券)</span></td>
+                <td class="py-3 px-4 font-semibold">¥22,000 / 人</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 text-xs font-bold">❌ 完全不划算</span></td>
+                <td class="py-3 px-4 text-xs leading-relaxed">此趟只在函館～大沼來回（特急來回僅 ¥3,680），即使加上去木古內也遠低於 ¥22,000，單買車票即可。</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-bold text-navy-900">函館市電單程</td>
+                <td class="py-3 px-4 font-semibold">¥250 – ¥300</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 text-xs font-bold">視當日次數</span></td>
+                <td class="py-3 px-4 text-xs leading-relaxed">市電可刷 Suica / ICOCA / 信用卡感應（部分線路）。</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-bold text-navy-900">函館市電 1 日券 / 24h 券</td>
+                <td class="py-3 px-4 font-semibold">¥800 / ¥1,130</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">✅ 推薦 Day 3/4</span></td>
+                <td class="py-3 px-4 text-xs leading-relaxed">單日搭乘 3–4 次以上即回本，可直接在手機或市電內向司機購買。</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-bold text-navy-900">JR 函館 ⇄ 大沼公園<br><span class="text-xs font-normal text-slate-500">特急北斗 / 普通列車</span></td>
+                <td class="py-3 px-4 font-semibold">特急 ¥1,840<br>普通 ¥680</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">單買紙本票</span></td>
+                <td class="py-3 px-4 text-xs leading-relaxed">特急僅需約 30 分鐘（自由席省時舒服）。<strong>切記：大沼公園站無法使用 IC 卡</strong>，請於函館站售票機買紙本票！</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-bold text-navy-900">函館機場 ⇄ 函館站前<br><span class="text-xs font-normal text-slate-500">接駁巴士 / 計程車</span></td>
+                <td class="py-3 px-4 font-semibold">巴士約 ¥500/人<br>計程車約 ¥3,000/車</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">✅ 4 人直接搭計程車</span></td>
+                <td class="py-3 px-4 text-xs leading-relaxed">4 人搭巴士共 ¥2,000，多花約 ¥1,000 就能直接點對點送到飯店門口，Day 1 趕 18:00 煙火最穩妥！</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 每日行程 ==================== -->
+    <section id="tab-itinerary" class="tab-panel hidden space-y-6">
+      <!-- Day Filter Pills -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="itinerary-day-filters">
+        <button data-day="all" class="day-pill active shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-white shadow-sm">全部天數</button>
+        <button data-day="1" class="day-pill shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">Day 1 (12/24)</button>
+        <button data-day="2" class="day-pill shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">Day 2 (12/25)</button>
+        <button data-day="3" class="day-pill shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">Day 3 (12/26)</button>
+        <button data-day="4" class="day-pill shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">Day 4 (12/27)</button>
+        <button data-day="5" class="day-pill shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">Day 5 (12/28)</button>
+        <button data-day="6" class="day-pill shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">Day 6 (12/29)</button>
+      </div>
+
+      <!-- Itinerary Cards Container (Populated by JS) -->
+      <div id="itinerary-container" class="space-y-6"></div>
+    </section>
+
+    <!-- ==================== TAB 4: 互動地圖 ==================== -->
+    <section id="tab-map" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-navy-900">🗺️ 函館 6 天 5 夜互動地圖</h2>
+            <p class="text-xs sm:text-sm text-slate-500">可點擊標記或下方清單，依天數篩選所有景點並直接開啟 Google Maps 導航。</p>
+          </div>
+          <!-- Map Day Filters -->
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="map-day-filters">
+            <button data-mapday="all" class="map-pill active shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-navy-900 text-white">全部</button>
+            <button data-mapday="1" class="map-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">D1</button>
+            <button data-mapday="2" class="map-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">D2</button>
+            <button data-mapday="3" class="map-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">D3</button>
+            <button data-mapday="4" class="map-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">D4</button>
+            <button data-mapday="5" class="map-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">D5</button>
+            <button data-mapday="6" class="map-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">D6</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <!-- Map Container -->
+          <div class="lg:col-span-2 rounded-2xl overflow-hidden border border-slate-200 shadow-inner bg-slate-100 h-[420px] sm:h-[520px] relative z-0">
+            <div id="hakodate-map" class="w-full h-full"></div>
+          </div>
+
+          <!-- Spot List Sidebar -->
+          <div class="flex flex-col border border-slate-200 rounded-2xl overflow-hidden max-h-[420px] sm:max-h-[520px]">
+            <div class="bg-slate-50 px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+              <span class="text-xs font-bold text-navy-900 uppercase tracking-wider">景點清單</span>
+              <span id="map-spot-count" class="text-xs font-semibold text-slate-500">19 個地點</span>
+            </div>
+            <div id="map-spot-list" class="overflow-y-auto divide-y divide-slate-100 flex-1 bg-white"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: 行前注意事項 ==================== -->
+    <section id="tab-checklist" class="tab-panel hidden space-y-6">
+      <!-- Progress Bar -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="text-lg font-black text-navy-900">✅ 行前檢核清單</h2>
+          <span id="checklist-progress-text" class="text-sm font-bold text-gold-600">0 / 12 已完成</span>
+        </div>
+        <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+          <div id="checklist-progress-bar" class="h-full bg-gradient-to-r from-navy-800 to-gold-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+        <p class="text-xs text-slate-500 mt-2">勾選狀態會自動保存在您的瀏覽器中，出發前可隨時打開確認！</p>
+      </div>
+
+      <!-- Checklist Categories -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="checklist-container"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-navy-950 text-slate-400 text-xs py-6 mt-8 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <div>函館 6 天 5 夜聖誕之旅互動手冊（2026/12/24 – 12/29）｜4 人同行版</div>
+      <div>地圖資料 © OpenStreetMap，圖磚由 CARTO / Leaflet.js 提供｜實際時刻與營業資訊請依現場及官方公告為準</div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT DATA & LOGIC ==================== -->
+  <script>
+    // 1. All 19 Map Spots Data
+    const SPOTS = [
+      { id: 'airport', name: '函館機場 (HKD)', days: [1, 6], lat: 41.7700, lng: 140.8220, desc: '星宇航空 JX860 / JX861 起降點；搭計程車至市區飯店約 15–20 分鐘。', color: '#0B1628' },
+      { id: 'centurymarina', name: 'CENTURY MARINA HAKODATE', days: [1, 2], lat: 41.7703, lng: 140.7224, desc: '前兩晚住宿（12/24–12/26），鄰近函館朝市與金森倉庫，頂樓有無邊際溫泉。', color: '#D4A843' },
+      { id: 'lagent', name: "La'gent Stay Hakodate Ekimae", days: [3, 4, 5, 6], lat: 41.7725, lng: 140.7286, desc: '後三晚住宿（12/26–12/29），就在 JR 函館站與 HAKOVIVA 旁。', color: '#D4A843' },
+      { id: 'kanemori', name: '金森紅磚倉庫（聖誕節會場）', days: [1, 2], lat: 41.7662, lng: 140.7172, desc: '12/24–12/25 18:00 施放煙火；18:30 / 19:30 / 20:30 紅色聖誕樹點燈。', color: '#DC2626' },
+      { id: 'luckypierrot', name: '幸運小丑漢堡 碼頭末廣店', days: [1], lat: 41.7676, lng: 140.7166, desc: '海邊人氣分店，推薦中華雞腿堡與起司薯條，就在聖誕會場旁。', color: '#EA580C' },
+      { id: 'asaichi', name: '函館朝市', days: [2, 6], lat: 41.7731, lng: 140.7244, desc: '必體驗現釣活烏賊刺身、海鮮丼飯與最後伴手禮採買。', color: '#0284C7' },
+      { id: 'hachiman', name: '八幡坂（元町街區）', days: [2], lat: 41.7634, lng: 140.7118, desc: '函館最具代表性的筆直斜坡，能一路望見港灣海景與摩周丸。', color: '#0284C7' },
+      { id: 'publichall', name: '舊函館區公會堂', days: [2], lat: 41.7651, lng: 140.7089, desc: '華麗的藍黃色木造西洋建築，國家重要文化財。', color: '#0284C7' },
+      { id: 'ropeway', name: '函館山纜車（山麓站）', days: [2], lat: 41.7615, lng: 140.7145, desc: '建議日落前 30–60 分鐘上山，一次收下黃昏藍調與百萬夜景。', color: '#7C3AED' },
+      { id: 'goryokakutower', name: '五稜郭塔', days: [3], lat: 41.7946, lng: 140.7540, desc: '登上展望台俯瞰壯麗的星形要塞與五稜星之夢點燈。', color: '#0284C7' },
+      { id: 'rokkatei', name: '六花亭 五稜郭店', days: [3], lat: 41.7959, lng: 140.7519, desc: '整面落地窗面向五稜郭公園，冬季下午茶避寒首選！', color: '#EC4899' },
+      { id: 'goryokakupark', name: '五稜郭公園（五稜星之夢）', days: [3], lat: 41.7968, lng: 140.7568, desc: '16:00 日落後護城河沿岸亮起兩千顆燈泡，非常夢幻。', color: '#0284C7' },
+      { id: 'ajisai', name: '函館麵廚房 味彩拉麵', days: [3], lat: 41.7943, lng: 140.7531, desc: '就在五稜郭塔對面，函館代表性的清爽鹽味拉麵。', color: '#EA580C' },
+      { id: 'onuma', name: '大沼國定公園（沼の家）', days: [4], lat: 41.9765, lng: 140.6694, desc: 'JR 特急約 30 分鐘抵達；遠眺駒之岳、品嚐招牌大沼糰子（不可刷 IC 卡）。', color: '#059669' },
+      { id: 'botanical', name: '湯之川熱帶植物園', days: [4], lat: 41.7746, lng: 140.7859, desc: '12 月起冬季限定「猴子泡溫泉」，模樣超級療癒。', color: '#059669' },
+      { id: 'yukura', name: '湯倉神社', days: [4], lat: 41.7793, lng: 140.7878, desc: '湯之川溫泉發源地神社，可順路體驗可愛的「神兔籤」與手水舍。', color: '#059669' },
+      { id: 'asari', name: '阿佐利本店（壽喜燒）', days: [4], lat: 41.7623, lng: 140.7186, desc: '百年老字號和牛壽喜燒，務必提前預約！', color: '#DC2626' },
+      { id: 'trappistine', name: '特拉皮斯汀女子修道院', days: [5], lat: 41.7632, lng: 140.8588, desc: '選項 B：紅磚歐風修道院，別忘了品嚐門口市民公認最濃郁的牛奶霜淇淋。', color: '#9333EA' },
+      { id: 'kikonai', name: '道之驛 木古內（ISARIBI 鐵道）', days: [5], lat: 41.6780, lng: 140.4337, desc: '選項 A：搭地方鐵道看津輕海峽，必吃人氣海鹽可頌。', color: '#9333EA' },
+    ];
+
+    // 2. Daily Itinerary Detailed Data
+    const ITINERARY = [
+      {
+        day: 1,
+        date: '2026/12/24（四）',
+        tag: '平安夜煙火',
+        tagClass: 'bg-red-100 text-red-700',
+        title: '抵達函館・平安夜海港煙火秀',
+        hotel: 'CENTURY MARINA HAKODATE（15:00 入住）',
+        items: [
+          { time: '16:00–17:00', name: '搭乘星宇 JX860 抵達函館機場', desc: '入境後直接搭計程車前往飯店（4 人共 1 車約 ¥3,000，車程約 15–20 分鐘），省去轉等巴士時間。', tip: 'Day 1 需趕 18:00 煙火，4 人直接叫計程車最穩妥！', query: '函館機場' },
+          { time: '17:40 前', name: '金森紅磚倉庫海邊卡位', desc: '從飯店步行約 5–8 分鐘即可抵達函館夢幻聖誕節會場，建議先買杯熱湯或熱紅酒暖身。', tip: '海邊海風強、體感溫度低，防風外套、毛帽與手套務必全副武裝。', query: '金森紅磚倉庫+函館' },
+          { time: '18:00', name: '函館夢幻聖誕節煙火秀與點燈', desc: '海上巨型聖誕樹會短暫熄燈，隨即施放璀璨煙火並重新點燈！', tip: '拍攝角度推薦於會場湯吧附近或幸運小丑漢堡碼頭末廣店前。', query: '函館夢幻聖誕節+金森紅磚倉庫' },
+          { time: '18:15–19:20', name: '幸運小丑漢堡 碼頭末廣店（晚餐）', desc: '就在聖誕樹旁邊！推薦招牌中華雞腿堡、起司薯條與烏龍茶。', tip: '聖誕夜人潮較多，若排隊過長也可改至灣區其他居酒屋或餐廳。', query: '幸運小丑漢堡+碼頭末廣店' },
+          { time: '19:30 / 20:30', name: '限定版紅色聖誕樹點燈', desc: '每次持續約 15 分鐘，整個港灣染上浪漫紅光；結束後散步回飯店享受頂樓無邊際溫泉。', tip: '若 18:00 煙火時還沒吃晚餐，也可先吃飽再於 19:30 或 20:30 回去看。', query: 'CENTURY+MARINA+HAKODATE' }
+        ]
+      },
+      {
+        day: 2,
+        date: '2026/12/25（五）',
+        tag: '聖誕百萬夜景',
+        tagClass: 'bg-amber-100 text-amber-800',
+        title: '朝市海鮮・元町散策・函館山夜景',
+        hotel: 'CENTURY MARINA HAKODATE（續住）',
+        items: [
+          { time: '08:00–10:00', name: '飯店早餐 或 函館朝市（釣活烏賊）', desc: '飯店早餐極富盛名，若想換口味可步行 2 分鐘去朝市吃海鮮丼、體驗現釣活烏賊刺身。', tip: '朝市店家多營業至中午左右，建議上午前往食材最齊全。', query: '函館朝市' },
+          { time: '10:30–14:30', name: '元町街區散策（八幡坂、舊函館區公會堂）', desc: '漫步異國風情的斜坡街區，走訪八幡坂、舊函館區公會堂、東正教會與天主元町教會群。', tip: '斜坡若遇積雪或結冰會非常滑，建議穿上止滑鞋或簡易冰爪。', query: '八幡坂+函館' },
+          { time: '15:30–17:30', name: '函館山纜車（日落藍調與百萬夜景）', desc: '12 月底日落約 16:00，提前上山可同時捕捉黃昏藍調與萬家燈火交織的絕景。', tip: '彈性備案：若 Day 1 未趕上煙火，這天請 15:30 上山、拍完夜景後趕回金森倉庫看 18:00 最後一場煙火！', query: '函館山纜車' },
+          { time: '18:30–20:30', name: '灣區海鮮居酒屋 或 成吉思汗烤肉', desc: '下山後享用溫暖的道南料理，若體力充足可順道去看 19:30 / 20:30 的最終場紅色聖誕樹點燈。', tip: '12/25 是函館夢幻聖誕節最後一天，別錯過最後留影機會。', query: '舊函館區公會堂' }
+        ]
+      },
+      {
+        day: 3,
+        date: '2026/12/26（六）',
+        tag: '五稜星之夢',
+        tagClass: 'bg-sky-100 text-sky-800',
+        title: '換飯店・五稜郭塔・六花亭與星形點燈',
+        hotel: "La'gent Stay Hakodate Ekimae（15:00 入住）",
+        items: [
+          { time: '11:00 前', name: '退房並移動至函館站旁新飯店', desc: "兩間飯店距離僅約 978 公尺，步行 13 分鐘或 4 人搭計程車 5 分鐘（基本車資）即可將行李寄放至 La'gent Stay。", tip: '若路面有積雪或行李偏重，直接叫計程車最輕鬆。', query: "La'gent+Stay+Hakodate+Ekimae" },
+          { time: '12:00–14:00', name: '五稜郭塔（白天景觀）', desc: '從函館站前搭市電前往五稜郭公園前站，登上五稜郭塔俯瞰壯觀的星形要塞全貌。', tip: '今日多次搭市電，建議買函館市電 1 日券（¥800）最划算。', query: '五稜郭塔' },
+          { time: '14:00–15:45', name: '味彩拉麵 / 六花亭 五稜郭店（避寒下午茶）', desc: '先去塔對面品嚐清爽鹽味拉麵，再到落地窗面向公園的六花亭五稜郭店喝咖啡吃甜點避寒。', tip: '等 16:00 天黑前正好在室內休息，不用在戶外吹冷風！', query: '六花亭+五稜郭店' },
+          { time: '16:00–17:30', name: '五稜郭公園（五稜星之夢點燈）', desc: '冬季限定！日落後護城河沿岸約 2,000 顆燈泡亮起，勾勒出巨大星形輪廓。', tip: '若想再拍夜景星形，也可依情況再次登上五稜郭塔。', query: '五稜郭公園' },
+          { time: '18:30–20:30', name: '函館站前 HAKOVIVA / 大門橫丁晚餐', desc: '返回函館站前逛街，並在大門橫丁屋台村體驗在地溫馨的屋台居酒屋氛圍。', tip: '大門橫丁內店家空間較小，4 人同行可看哪間有吧台或桌位。', query: '大門橫丁+函館' }
+        ]
+      },
+      {
+        day: 4,
+        date: '2026/12/27（日）',
+        tag: '大沼與溫泉',
+        tagClass: 'bg-emerald-100 text-emerald-800',
+        title: '大沼國定公園・湯之川猴子泡湯・阿佐利壽喜燒',
+        hotel: "La'gent Stay Hakodate Ekimae（續住）",
+        items: [
+          { time: '09:00–12:30', name: '大沼國定公園 & 沼の家糰子', desc: '從函館站搭 JR 特急北斗（約 30 分鐘，¥1,840）至大沼公園站；湖畔散策遠眺駒之岳、品嚐招牌醬油與紅豆糰子（已排除無積雪的七飯滑雪場）。', tip: '重要提醒：大沼公園站「無法刷 IC 卡」，請先在函館站售票機買好紙本車票！', query: '大沼國定公園' },
+          { time: '14:00–16:00', name: '湯之川熱帶植物園（猴子泡溫泉）', desc: '返回函館轉搭市電前往湯之川，欣賞冬季限定的日本獼猴泡溫泉萌樣。', tip: '植物園內有溫泉溫室與足湯，記得帶條小毛巾。', query: '湯之川熱帶植物園' },
+          { time: '16:15–17:00', name: '湯倉神社', desc: '步行約 5–10 分鐘順遊湯之川溫泉發源神社，祈福並抽可愛的「神兔籤」。', tip: '參拜後可搭市電返回市區準備享用晚餐。', query: '湯倉神社' },
+          { time: '18:00–20:00', name: '阿佐利本店（百年壽喜燒）', desc: '函館最具代表性的和牛壽喜燒老店，肉質鮮嫩、氣氛懷舊優雅。', tip: '人氣極高，4 人用餐務必提前預約！', query: '阿佐利本店+函館' }
+        ]
+      },
+      {
+        day: 5,
+        date: '2026/12/28（一）',
+        tag: '近郊二選一',
+        tagClass: 'bg-purple-100 text-purple-800',
+        title: '道南輕旅行（木古內鐵道 vs. 修道院慢遊）',
+        hotel: "La'gent Stay Hakodate Ekimae（續住）",
+        items: [
+          { time: '選項 A（鐵道海景）', name: '道南 ISARIBI 鐵道 → 道之驛 木古內', desc: '搭乘地方鐵道沿津輕海峽欣賞海景（單程約 1 小時），逛木古內道之驛、吃人氣現烤海鹽可頌。', tip: '冷門質感路線，人潮極少；注意來回班次間隔較長需先查好時間。', query: '道之驛+木古內' },
+          { time: '選項 B（市區悠閒）', name: '特拉皮斯汀女子修道院', desc: '搭巴士或 4 人計程車前往（距市區約 25 分鐘），參觀紅磚歐風修道院並吃門口濃郁牛奶霜淇淋。', tip: '修道院內部不開放，但庭園與販賣部非常適合拍照散步。', query: '特拉皮斯汀女子修道院' },
+          { time: '選項 B（午後）', name: '函館自由市場・市區咖啡館與伴手禮', desc: '回到市區逛在地人採買的自由市場，並挑一間百年老屋咖啡館享受悠閒下午。', tip: '若今日想放鬆，也可隨時回飯店泡溫泉休息。', query: '函館自由市場' }
+        ]
+      },
+      {
+        day: 6,
+        date: '2026/12/29（二）',
+        tag: '採買返程日',
+        tagClass: 'bg-slate-200 text-slate-700',
+        title: '最後採買巡禮・搭 JX861 返台',
+        hotel: '溫暖的家',
+        items: [
+          { time: '11:00 前', name: '退房並寄放行李', desc: "退房後將行李寄放於 La'gent Stay 櫃台或函館站置物櫃，輕裝展開最後半日行程。", tip: '確認伴手禮是否需要託運（液體類、布丁果凍等）。', query: "La'gent+Stay+Hakodate+Ekimae" },
+          { time: '11:00–15:00', name: '函館朝市與站前最後採買', desc: "最後吃一碗海鮮丼，補齊 Snaffle's 輕乳酪蛋糕、六花亭、昆布乾貨與起司魷魚絲等伴手禮。", tip: "Snaffle's 輕乳酪蛋糕需冷藏，建議購買保冷袋或於機場免稅店補貨。", query: '函館朝市' },
+          { time: '15:30', name: '前往函館機場搭星宇 JX861 返台', desc: '領取行李後直接從飯店門口搭計程車（約 15–20 分鐘）或接駁巴士赴機場報到、逛免稅店。', tip: '實際起飛與報到時間請以電子機票最終公告為準。', query: '函館機場' }
+        ]
+      }
+    ];
+
+    // 3. Checklist Data
+    const CHECKLIST_GROUPS = [
+      {
+        title: '🧥 冬季防寒與裝備',
+        items: [
+          { id: 'c1', text: '防風防水厚外套 / 羽絨衣（函館港灣與山上海風極強）' },
+          { id: 'c2', text: '毛帽、圍巾、觸控保暖手套（等煙火必備）' },
+          { id: 'c3', text: '止滑鞋或簡易冰爪鞋套（八幡坂斜坡易結冰）' },
+          { id: 'c4', text: '暖暖包（貼式＋手握式）與保濕護唇膏 / 乳液' },
+        ]
+      },
+      {
+        title: '🚆 交通與證件提醒',
+        items: [
+          { id: 'c5', text: '護照正本＋星宇航空 JX860 / JX861 電子機票' },
+          { id: 'c6', text: '台灣駕照正本＋日文譯本（備用，若決定單日租車必帶）' },
+          { id: 'c7', text: '足夠日圓現金（大沼公園站無法刷 IC 卡，需買紙本車票）' },
+          { id: 'c8', text: '下載計程車 App（如 GO Taxi）方便 4 人雪地叫車' },
+        ]
+      },
+      {
+        title: '🍽️ 預約與時間掌握',
+        items: [
+          { id: 'c9', text: '提前預約 Day 4 晚餐：阿佐利本店壽喜燒（4 人）' },
+          { id: 'c10', text: '確認 Day 1 入境動線，抓緊 18:00 金森倉庫煙火秀' },
+          { id: 'c11', text: '注意 12 月底函館約 16:00 日落，白天戶外照盡量 15:30 前拍完' },
+          { id: 'c12', text: '確認 12/26 換飯店（步行 13 分 / 計程車 5 分）與行李寄放' },
+        ]
+      }
+    ];
+
+    // ==================== TAB SWITCHING ====================
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tabId;
+        btn.classList.toggle('active', isActive);
+        btn.className = isActive
+          ? 'tab-btn active shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-gold-500 text-navy-950 shadow-md'
+          : 'tab-btn shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-white/10 text-white hover:bg-white/20';
+      });
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('hidden', panel.id !== `tab-${tabId}`);
+      });
+      // Fix Leaflet map grey tiles when tab becomes visible
+      if (tabId === 'map' && map) {
+        setTimeout(() => {
+          map.invalidateSize();
+          fitMapBounds();
+        }, 120);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // ==================== RENDER ITINERARY ====================
+    function renderItinerary(filterDay = 'all') {
+      const container = document.getElementById('itinerary-container');
+      const data = filterDay === 'all' ? ITINERARY : ITINERARY.filter(d => String(d.day) === String(filterDay));
+
+      container.innerHTML = data.map(day => `
+        <article class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+          <div class="bg-navy-900 text-white px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-gold-400 font-black text-lg">Day ${day.day}</span>
+                <span class="text-sm text-slate-300 font-medium">${day.date}</span>
+                <span class="px-2 py-0.5 rounded-full text-xs font-bold ${day.tagClass}">${day.tag}</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold mt-1">${day.title}</h3>
+            </div>
+            <div class="text-xs text-slate-300 bg-white/10 px-3 py-1.5 rounded-lg self-start sm:self-auto">
+              🏨 ${day.hotel}
+            </div>
+          </div>
+          <div class="divide-y divide-slate-100">
+            ${day.items.map(item => `
+              <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-start justify-between gap-4 hover:bg-slate-50/70 transition">
+                <div class="space-y-1.5 flex-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="inline-block px-2.5 py-0.5 rounded-md bg-navy-900/5 text-navy-900 text-xs font-bold">${item.time}</span>
+                    <h4 class="text-sm sm:text-base font-bold text-navy-900">${item.name}</h4>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${item.desc}</p>
+                  <div class="inline-flex items-start gap-1.5 text-xs text-amber-800 bg-amber-50 border border-amber-200/70 rounded-lg px-2.5 py-1.5 mt-1">
+                    <span class="shrink-0">💡</span>
+                    <span><strong>注意：</strong>${item.tip}</span>
+                  </div>
+                </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.query)}" target="_blank" rel="noopener noreferrer"
+                   class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-gold-500 hover:text-navy-950 text-navy-900 text-xs font-bold transition">
+                  📍 Google Maps
+                </a>
+              </div>
+            `).join('')}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    document.querySelectorAll('.day-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.day-pill').forEach(b => {
+          b.className = 'day-pill shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50';
+        });
+        btn.className = 'day-pill active shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-white shadow-sm';
+        renderItinerary(btn.dataset.day);
+      });
+    });
+
+    // ==================== LEAFLET INTERACTIVE MAP ====================
+    let map;
+    let markerGroup;
+    const markersById = {};
+
+    function initMap() {
+      map = L.map('hakodate-map').setView([41.7725, 140.7286], 12);
+      // OSM 官方圖磚會對「沒有 Referer」的請求回 403（例如直接用 file:// 開啟 HTML），
+      // 因此改用 CARTO Voyager 圖磚（同樣是 OpenStreetMap 資料），本機開啟也能正常載入。
+      // 若 CARTO 載入失敗，會自動切換到 Esri 街道圖作為備援。
+      const TILE_PROVIDERS = [
+        {
+          url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
+          options: {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+            subdomains: 'abcd',
+            maxZoom: 19
+          }
+        },
+        {
+          url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+          options: {
+            attribution: 'Tiles &copy; Esri',
+            maxZoom: 19
+          }
+        }
+      ];
+      let providerIndex = 0;
+      let tileErrors = 0;
+      let tileLayer;
+      function addTileLayer() {
+        const p = TILE_PROVIDERS[providerIndex];
+        tileLayer = L.tileLayer(p.url, p.options).addTo(map);
+        tileLayer.on('tileerror', () => {
+          tileErrors++;
+          if (tileErrors >= 3 && providerIndex < TILE_PROVIDERS.length - 1) {
+            map.removeLayer(tileLayer);
+            providerIndex++;
+            tileErrors = 0;
+            addTileLayer();
+          }
+        });
+      }
+      addTileLayer();
+      markerGroup = L.layerGroup().addTo(map);
+      renderMapSpots('all');
+    }
+
+    function fitMapBounds() {
+      const layers = markerGroup.getLayers();
+      if (layers.length === 1) {
+        map.setView(layers[0].getLatLng(), 14);
+      } else if (layers.length > 1) {
+        const bounds = L.featureGroup(layers).getBounds();
+        map.fitBounds(bounds.pad(0.18));
+      }
+    }
+
+    function renderMapSpots(filterDay = 'all') {
+      markerGroup.clearLayers();
+      const filtered = filterDay === 'all'
+        ? SPOTS
+        : SPOTS.filter(s => s.days.includes(Number(filterDay)));
+
+      document.getElementById('map-spot-count').textContent = `${filtered.length} 個地點`;
+      const listEl = document.getElementById('map-spot-list');
+      listEl.innerHTML = '';
+
+      filtered.forEach(spot => {
+        const dayLabel = spot.days.map(d => `D${d}`).join('/');
+        const icon = L.divIcon({
+          className: '',
+          html: `<div class="custom-marker" style="width:30px;height:30px;background:${spot.color};">${spot.days[0]}</div>`,
+          iconSize: [30, 30],
+          iconAnchor: [15, 15],
+          popupAnchor: [0, -14]
+        });
+
+        const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(spot.name)}`;
+        const popupHtml = `
+          <div class="min-w-[200px]">
+            <div class="flex items-center gap-1.5 mb-1">
+              <span style="background:${spot.color}" class="text-white text-[10px] font-bold px-1.5 py-0.5 rounded">${dayLabel}</span>
+              <span class="font-bold text-sm text-navy-900">${spot.name}</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-snug mb-2.5">${spot.desc}</p>
+            <a href="${gmapUrl}" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center w-full gap-1 px-3 py-1.5 rounded-lg bg-navy-900 text-white text-xs font-bold hover:bg-navy-800 transition" style="color:#ffffff;text-decoration:none;">
+              📍 在 Google Maps 開啟
+            </a>
+          </div>
+        `;
+
+        const marker = L.marker([spot.lat, spot.lng], { icon }).bindPopup(popupHtml);
+        marker.addTo(markerGroup);
+        markersById[spot.id] = marker;
+
+        // Add to Sidebar List
+        const item = document.createElement('div');
+        item.className = 'p-3 hover:bg-slate-50 cursor-pointer transition';
+        item.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span style="background:${spot.color}" class="text-white text-[10px] font-bold px-1.5 py-0.5 rounded">${dayLabel}</span>
+                <span class="font-bold text-xs sm:text-sm text-navy-900">${spot.name}</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-1 line-clamp-2">${spot.desc}</p>
+            </div>
+          </div>
+          <div class="mt-2 flex items-center gap-2">
+            <button class="focus-btn text-[11px] font-bold text-navy-800 bg-slate-100 hover:bg-slate-200 px-2.5 py-1 rounded-md">🎯 定位地圖</button>
+            <a href="${gmapUrl}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-gold-600 hover:text-gold-500 px-1 py-1">Google Maps ↗</a>
+          </div>
+        `;
+        item.querySelector('.focus-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          map.setView([spot.lat, spot.lng], 15, { animate: true });
+          marker.openPopup();
+        });
+        item.addEventListener('click', () => {
+          map.setView([spot.lat, spot.lng], 15, { animate: true });
+          marker.openPopup();
+        });
+        listEl.appendChild(item);
+      });
+
+      fitMapBounds();
+    }
+
+    document.querySelectorAll('.map-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.map-pill').forEach(b => {
+          b.className = 'map-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
+        });
+        btn.className = 'map-pill active shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-navy-900 text-white';
+        renderMapSpots(btn.dataset.mapday);
+      });
+    });
+
+    // ==================== CHECKLIST WITH LOCALSTORAGE ====================
+    const STORAGE_KEY = 'hakodate_2026_checklist';
+
+    function loadChecklistState() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function saveChecklistState(state) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function updateProgress() {
+      const state = loadChecklistState();
+      const total = CHECKLIST_GROUPS.reduce((acc, g) => acc + g.items.length, 0);
+      const checked = Object.values(state).filter(Boolean).length;
+      const pct = total ? Math.round((checked / total) * 100) : 0;
+      document.getElementById('checklist-progress-text').textContent = `${checked} / ${total} 已完成`;
+      document.getElementById('checklist-progress-bar').style.width = `${pct}%`;
+    }
+
+    function renderChecklist() {
+      const state = loadChecklistState();
+      const container = document.getElementById('checklist-container');
+      container.innerHTML = CHECKLIST_GROUPS.map(group => `
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
+          <h3 class="text-base font-black text-navy-900 mb-3">${group.title}</h3>
+          <div class="space-y-2.5">
+            ${group.items.map(item => `
+              <label class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 cursor-pointer transition border border-transparent hover:border-slate-200/60">
+                <input type="checkbox" data-id="${item.id}" ${state[item.id] ? 'checked' : ''}
+                       class="mt-0.5 w-4 h-4 rounded text-navy-900 focus:ring-gold-500 accent-navy-900 cursor-pointer">
+                <span class="text-sm leading-snug ${state[item.id] ? 'line-through text-slate-400' : 'text-slate-700'}">${item.text}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          const current = loadChecklistState();
+          current[e.target.dataset.id] = e.target.checked;
+          saveChecklistState(current);
+          const span = e.target.nextElementSibling;
+          if (e.target.checked) {
+            span.classList.add('line-through', 'text-slate-400');
+            span.classList.remove('text-slate-700');
+          } else {
+            span.classList.remove('line-through', 'text-slate-400');
+            span.classList.add('text-slate-700');
+          }
+          updateProgress();
+        });
+      });
+
+      updateProgress();
+    }
+
+    // Initialize everything on DOM load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderItinerary('all');
+      renderChecklist();
+      initMap();
+    });
+  </script>
+</body>
+</html>
