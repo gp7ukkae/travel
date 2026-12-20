@@ -423,7 +423,7 @@
   <footer class="bg-navy-950 text-slate-400 text-xs py-6 mt-8 border-t border-white/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
       <div>函館 6 天 5 夜聖誕之旅互動手冊（2026/12/24 – 12/29）｜4 人同行版</div>
-      <div>地圖資料 © OpenStreetMap，圖磚由 CARTO / Leaflet.js 提供｜實際時刻與營業資訊請依現場及官方公告為準</div>
+      <div>地圖資料 © OpenStreetMap 貢獻者，圖磚由 OpenStreetMap / Esri 提供｜實際時刻與營業資訊請依現場及官方公告為準</div>
     </div>
   </footer>
 
@@ -659,26 +659,26 @@
 
     function initMap() {
       map = L.map('hakodate-map').setView([41.7725, 140.7286], 12);
-      // OSM 官方圖磚會對「沒有 Referer」的請求回 403（例如直接用 file:// 開啟 HTML），
-      // 因此改用 CARTO Voyager 圖磚（同樣是 OpenStreetMap 資料），本機開啟也能正常載入。
-      // 若 CARTO 載入失敗，會自動切換到 Esri 街道圖作為備援。
-      const TILE_PROVIDERS = [
-        {
-          url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-          options: {
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-            subdomains: 'abcd',
-            maxZoom: 19
-          }
-        },
-        {
-          url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
-          options: {
-            attribution: 'Tiles &copy; Esri',
-            maxZoom: 19
-          }
+      // 圖磚來源（皆免費、免 API key）：
+      // - 放在網站上（https）時用 OpenStreetMap 官方圖磚，地名為日文。
+      // - 直接雙擊本機檔案（file://）時 OSM 會回 403，所以改用 Esri 街道圖。
+      // - OSM 若連續載入失敗，也會自動切換到 Esri。
+      const OSM_LAYER = {
+        url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+        options: {
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+          maxZoom: 19,
+          referrerPolicy: 'strict-origin-when-cross-origin'
         }
-      ];
+      };
+      const ESRI_LAYER = {
+        url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+        options: {
+          attribution: 'Tiles &copy; Esri &mdash; Source: Esri, HERE, Garmin, &copy; OpenStreetMap contributors',
+          maxZoom: 19
+        }
+      };
+      const TILE_PROVIDERS = location.protocol === 'file:' ? [ESRI_LAYER] : [OSM_LAYER, ESRI_LAYER];
       let providerIndex = 0;
       let tileErrors = 0;
       let tileLayer;
